@@ -125,14 +125,7 @@ class DetailBookPage extends GetView<DetailBookController> {
   /// Membangun panel struktur alur cerita
   Widget _buildOutlineSection(BuildContext context) {
     final theme = Theme.of(context);
-    
-    // Dapatkan data node teratas (Arc) dan bab-bab yang tidak memiliki parent
-    final arcs = controller.outlineNodes
-        .where((n) => n.parentId == null && n.type == OutlineNodeType.arc)
-        .toList();
-    final rootChapters = controller.outlineNodes
-        .where((n) => n.parentId == null && n.type == OutlineNodeType.chapter)
-        .toList();
+  
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,77 +140,29 @@ class DetailBookPage extends GetView<DetailBookController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Daftar Alur Cerita (Outline)',
+                    'Semua Bab',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: theme.colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(
-                    'Arc -> Bab -> Adegan (AI-Friendly Folder Tree)',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                      fontSize: 11,
-                    ),
-                  ),
+                  
                 ],
               ),
-              ElevatedButton.icon(
-                onPressed: () => _showAddNodeDialog(context, null, OutlineNodeType.arc),
-                icon: const Icon(Icons.add_circle_outline_rounded, size: 18),
-                label: const Text('Arc Baru'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: theme.colorScheme.primaryContainer,
-                  foregroundColor: theme.colorScheme.onPrimaryContainer,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                ),
-              ),
-            ],
-          ),
-        ),
-        
-        // Daftar outline
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            physics: const BouncingScrollPhysics(),
-            children: [
-              ...arcs.map((arc) => _buildArcNode(context, arc)),
-              ...rootChapters.map((ch) => _buildChapterNode(context, ch, indent: 0)),
               
-              if (arcs.isEmpty && rootChapters.isEmpty)
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.schema_outlined,
-                          size: 48,
-                          color: theme.colorScheme.onSurfaceVariant.withOpacity(0.4),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Outline buku ini masih kosong.',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Buat bagian/Arc pertamamu untuk mulai merancang plot.',
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant.withOpacity(0.7),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+              // ElevatedButton.icon(
+              //   onPressed: () => _showAddNodeDialog(context, null, OutlineNodeType.arc),
+              //   icon: const Icon(Icons.add_circle_outline_rounded, size: 18),
+              //   label: const Text('Arc Baru'),
+              //   style: ElevatedButton.styleFrom(
+              //     backgroundColor: theme.colorScheme.primaryContainer,
+              //     foregroundColor: theme.colorScheme.onPrimaryContainer,
+              //     elevation: 0,
+              //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              //     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              //   ),
+              // ),
             ],
           ),
         ),

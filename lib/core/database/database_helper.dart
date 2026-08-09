@@ -67,8 +67,8 @@ class NovelDatabaseHelper {
     ''');
 
     // Seeding data awal secara otomatis agar user dapat langsung menguji tagging '#'
-    await _seedInitialData(db);
-    await _seedBooksAndNodes(db);
+    // await _seedInitialData(db);
+    // await _seedBooksAndNodes(db);
   }
 
   Future<void> _upgradeDB(Database db, int oldVersion, int newVersion) async {

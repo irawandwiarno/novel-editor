@@ -17,8 +17,10 @@ class HomePage extends GetView<HomeController> {
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: Text(
-          'Draf Novel Saya',
+          'Novel Editor',
+          textAlign: TextAlign.start,
           style: theme.textTheme.titleLarge?.copyWith(
+            fontFamily: 'Literata',
             fontWeight: FontWeight.bold,
             color: theme.colorScheme.onSurface,
           ),
@@ -26,7 +28,7 @@ class HomePage extends GetView<HomeController> {
         backgroundColor: theme.colorScheme.surfaceContainer,
         elevation: 0,
         scrolledUnderElevation: 1,
-        centerTitle: true,
+        centerTitle: false,
       ),
       body: Obx(() {
         if (controller.isLoading.value && controller.books.isEmpty) {
@@ -50,14 +52,6 @@ class HomePage extends GetView<HomeController> {
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: theme.colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Mulailah menulis buku baru dengan menekan tombol di bawah.',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -302,7 +296,6 @@ class HomePage extends GetView<HomeController> {
               autofocus: true,
               decoration: InputDecoration(
                 labelText: 'Judul Buku',
-                hintText: 'Misal: Legenda Pulau Emas',
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -314,7 +307,6 @@ class HomePage extends GetView<HomeController> {
               maxLines: 3,
               decoration: InputDecoration(
                 labelText: 'Sinopsis / Catatan Awal',
-                hintText: 'Tulis ide garis besar cerita novelmu...',
                 alignLabelWithHint: true,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
